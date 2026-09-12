@@ -1,0 +1,26 @@
+appId: com.raushrak.saathi
+productName: Saathi
+directories:
+  output: dist
+  buildResources: resources
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: prompts
+    to: prompts
+  - from: resources/icons
+    to: icons
+  - from: src/main/memory/schema.sql
+    to: schema.sql
+mac:
+  icon: resources/icon.icns
+  # Ad-hoc signature with a stable appId, so macOS TCC grants (notifications,
+  # automation) survive rebuilds instead of being re-prompted every time.
+  identity: null
+  category: public.app-category.lifestyle
+  target:
+    - dir
+  extendInfo:
+    LSUIElement: true
+    NSAppleEventsUsageDescription: Saathi reads your calendar to notice when you have had a heavy day.

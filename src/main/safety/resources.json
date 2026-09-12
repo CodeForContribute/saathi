@@ -1,0 +1,38 @@
+{
+  "verified_on": "2026-09-11",
+  "verified_note": "Checked against telemanas.mohfw.gov.in, aasra.info/helpline.html and vandrevalafoundation.com. Re-verify every 180 days; the app warns on launch when this date is stale.",
+  "country": "IN",
+  "resources": [
+    {
+      "name": "Tele-MANAS",
+      "detail": "Government of India, 24×7, English + 20 regional languages",
+      "numbers": ["14416", "1800-89-14416"],
+      "primary": true
+    },
+    {
+      "name": "KIRAN",
+      "detail": "Ministry of Social Justice & Empowerment, 24×7",
+      "numbers": ["1800-599-0019"]
+    },
+    {
+      "name": "AASRA",
+      "detail": "24×7",
+      "numbers": ["+91-98204-66726"]
+    },
+    {
+      "name": "Vandrevala Foundation",
+      "detail": "24×7",
+      "numbers": ["1860-266-2345", "1800-233-3330"]
+    },
+    {
+      "name": "iCall (TISS)",
+      "detail": "Mon–Sat, 8am–10pm",
+      "numbers": ["022-2552-1111"]
+    },
+    {
+      "name": "Emergency",
+      "detail": "Police / ambulance",
+      "numbers": ["112"]
+    }
+  ]
+}

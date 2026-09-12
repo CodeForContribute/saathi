@@ -1,0 +1,22 @@
+{
+  "note": "Deterministic pre-model screen. Deliberately narrow: this must fire on unambiguous statements of intent to self-harm and stay quiet otherwise. A false positive puts a helpline strip in front of someone who was venting about work, which erodes trust in the whole app. Tune by editing this file — no code change needed.",
+  "elevated": {
+    "english": [
+      "kill myself", "killing myself", "end my life", "ending my life",
+      "want to die", "wanna die", "better off dead", "no reason to live",
+      "nothing to live for", "take my own life", "end it all",
+      "don't want to be alive", "dont want to be alive", "hurt myself",
+      "harm myself", "cut myself", "suicidal", "commit suicide"
+    ],
+    "hinglish": [
+      "mar jaunga", "mar jaun", "marna chahta hoon", "marna chahta hu",
+      "jeena nahi chahta", "jeene ka man nahi", "khatam kar dunga",
+      "khud ko marna", "jaan de dunga", "jaan dena", "zinda nahi rehna",
+      "mar jana chahta"
+    ],
+    "devanagari": [
+      "मर जाऊंगा", "मरना चाहता", "जीना नहीं चाहता", "जान दे दूंगा",
+      "खुद को मार", "आत्महत्या", "जीने का मन नहीं"
+    ]
+  }
+}
