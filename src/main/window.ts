@@ -3,13 +3,26 @@
  * deliberately NOT hide-on-blur: a reply streaming in must survive you alt-tabbing
  * away to check the thing you're talking about.
  */
-import { BrowserWindow, screen, app, type Tray } from 'electron';
+import { BrowserWindow, screen, app, shell, type Tray } from 'electron';
 import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const WIDTH = 420;
 const HEIGHT = 560;
+const RENDERER_FILE = join(import.meta.dirname, '../renderer/index.html');
 
 let win: BrowserWindow | undefined;
+
+/** True only for the bundled renderer: the dev server's origin, or the packaged index.html. */
+function isAppUrl(url: string): boolean {
+  try {
+    const dev = process.env.ELECTRON_RENDERER_URL;
+    if (dev) return new URL(url).origin === new URL(dev).origin;
+    return url.split('#')[0] === pathToFileURL(RENDERER_FILE).href;
+  } catch {
+    return false;
+  }
+}
 
 export function createWindow(): BrowserWindow {
   win = new BrowserWindow({
@@ -29,6 +42,9 @@ export function createWindow(): BrowserWindow {
     titleBarStyle: 'hidden',
     webPreferences: {
       preload: join(import.meta.dirname, '../preload/index.mjs'),
+      // The preload is an ES module, which Electron does not support in sandboxed
+      // renderers. The navigation guards below keep any other page from ever
+      // loading with the preload attached.
       sandbox: false,
       contextIsolation: true,
     },
@@ -36,10 +52,21 @@ export function createWindow(): BrowserWindow {
 
   win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
 
+  // This window only ever shows the bundled renderer. Links open in the default
+  // browser rather than in a new Electron window, which would inherit the preload
+  // bridge, and the window itself refuses to navigate anywhere else.
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//i.test(url)) void shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (event, url) => {
+    if (!isAppUrl(url)) event.preventDefault();
+  });
+
   if (process.env.ELECTRON_RENDERER_URL) {
     void win.loadURL(process.env.ELECTRON_RENDERER_URL);
   } else {
-    void win.loadFile(join(import.meta.dirname, '../renderer/index.html'));
+    void win.loadFile(RENDERER_FILE);
   }
 
   win.on('closed', () => { win = undefined; });
